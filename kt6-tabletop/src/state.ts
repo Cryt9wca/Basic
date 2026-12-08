@@ -129,18 +129,20 @@ export function useCatalog() {
   return { request: store.request, retry: store.fetch }
 }
 
+type GameRequest = RequestState<Game> | { status: 'not-found' }
+
 export function useGame(id: string | undefined) {
   const [attempt, setAttempt] = useState(0)
   const [snapshot, setSnapshot] = useState<{
     id?: string
-    request: RequestState<Game>
+    request: GameRequest
   }>()
   const retry = useCallback(() => setAttempt((value) => value + 1), [])
   useEffect(() => {
     if (!id || !/^[1-9]\d*$/.test(id)) {
       setSnapshot({
         id,
-        request: { status: 'error', message: 'Игра не найдена.' },
+        request: { status: 'not-found' },
       })
       return
     }
@@ -156,12 +158,14 @@ export function useGame(id: string | undefined) {
         if (!controller.signal.aborted)
           setSnapshot({
             id,
-            request: { status: 'error', message: errorMessage(error) },
+            request: axios.isAxiosError(error) && error.response?.status === 404
+              ? { status: 'not-found' }
+              : { status: 'error', message: errorMessage(error) },
           })
       })
     return () => controller.abort()
   }, [id, attempt])
-  const request: RequestState<Game> =
+  const request: GameRequest =
     snapshot && snapshot.id === id ? snapshot.request : { status: 'loading' }
   return { request, retry }
 }

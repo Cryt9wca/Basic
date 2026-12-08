@@ -166,7 +166,7 @@ function Hero() {
           <br />
           <em>игры.</em>
         </h1>
-        <p>Выбирайте игру по настроению и собирайте свою коллекцию.</p>
+        <p>Посмотрите, на сколько игроков рассчитана игра и сколько длится партия.</p>
       </div>
       <div className={s.heroArt} aria-hidden="true">
         <div className={s.board} />
@@ -380,6 +380,7 @@ function Detail() {
   const { request, retry } = useGame(id)
   const session = useSession()
   const location = useLocation()
+  if (request.status === 'not-found') return <NotFound title="Игра не найдена" />
   if (request.status === 'loading')
     return <Feedback message="Открываем игру…" />
   if (request.status === 'error')
@@ -495,7 +496,7 @@ function Login() {
           </button>
         </form>
         <aside>
-          <b>Демо-доступ</b>
+          <b>Демо-доступ по умолчанию</b>
           <div>
             Логин <code>demo</code> · пароль <code>Tabletop2026</code>
           </div>
@@ -504,11 +505,11 @@ function Login() {
     </>
   )
 }
-function NotFound() {
+function NotFound({ title = 'Страница не найдена' }: { title?: string }) {
   return (
     <section className={s.page}>
       <p className={s.category}>404</p>
-      <h1>Страница не найдена</h1>
+      <h1>{title}</h1>
       <Back />
     </section>
   )
