@@ -166,7 +166,6 @@ function Hero() {
           <br />
           <em>игры.</em>
         </h1>
-        <p>Посмотрите, на сколько игроков рассчитана игра и сколько длится партия.</p>
       </div>
       <div className={s.heroArt} aria-hidden="true">
         <div className={s.board} />
