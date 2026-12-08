@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Свой ход — настольные игры</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+<header><b class="brand"><span aria-hidden="true">⚄</span> Свой ход</b><button id="saved" aria-pressed="false">♡ Избранное (<span id="count">0</span>)</button></header>
+<main>
+<section class="hero"><div><h1>Игры за одним<br><em>столом.</em></h1><p>Выберите настольную игру для вашей компании.</p></div><div class="dice" aria-hidden="true"><i>⚄</i><i>⚂</i></div></section>
+<section aria-labelledby="catalog"><h2 id="catalog">Каталог игр</h2>
+<div class="filters"><label>Название игры<input id="search" type="search" placeholder="Поиск по названию"></label>
+<label>Жанр<select id="genre"><option>Все жанры</option><option>Стратегия</option><option>Ассоциации</option><option>Абстрактная игра</option></select></label></div>
+<p role="status" id="status"></p><div id="games"></div></section>
+</main><footer>Свой ход · Настольные игры</footer>
+</body></html>
