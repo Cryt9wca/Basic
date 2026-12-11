@@ -1,5 +1,5 @@
 .main {
-  min-height: 45vh;
+  display: flow-root;
 }
 .message {
   text-align: center;

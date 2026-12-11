@@ -1,19 +1,26 @@
 .page {
   text-align: center;
-  padding-top: 50px;
+  padding-top: var(--space);
 }
 .page div {
-  display: flex;
+  display: grid;
+  grid-template-columns: 179.4fr 300fr 179.4fr;
   align-items: center;
-  justify-content: center;
-  color: var(--green);
-  font-size: clamp(110px, 21vw, 240px);
-  font-weight: 700;
+  gap: 2.316%;
+  max-width: 691px;
+  margin: 0 auto 32px;
 }
 .page img {
-  width: 0.74em;
+  width: 100%;
+}
+.page img:nth-child(2) {
+  aspect-ratio: 300/270;
+  object-position: center 57%;
 }
 .page p {
-  margin: 18px auto 28px;
+  margin: 16px auto 32px;
   color: var(--gray);
+}
+.page a {
+  padding-inline: 56px;
 }

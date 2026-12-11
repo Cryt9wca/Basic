@@ -15,7 +15,8 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--gray);
-  padding: 8px 16px;
+  padding: 7px 16px;
+  line-height: 20px;
   white-space: nowrap;
 }
 .title a:hover {

@@ -1,9 +1,9 @@
 .hero {
   background:
-    linear-gradient(90deg, rgba(8, 24, 7, 0.6), rgba(8, 25, 10, 0.12)),
-    url('../../assets/garden.jpg') center 53% / cover;
+    linear-gradient(#0006, #0006),
+    url('../../assets/garden.jpg') center 63.85% / cover;
   color: white;
-  padding: clamp(64px, 5.55vw, 80px) 0 clamp(100px, 14.6vw, 210px);
+  padding: clamp(64px, 5.55vw, 80px) 0 clamp(100px, 14.65vw, 211px);
 }
 .hero h1 {
   font-size: clamp(48px, 6.68vw, 96px);
@@ -19,7 +19,7 @@
   margin-top: var(--space);
 }
 .promo {
-  background: linear-gradient(220deg, #393, #075710);
+  background: linear-gradient(247.24deg, #0b710b 32.635%, #393 98.958%);
   color: white;
   border-radius: 12px;
   padding: 32px 32px 0;
@@ -27,23 +27,20 @@
 }
 .promo h2 {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 .offer {
   display: grid;
   gap: var(--gap);
-  grid-template-columns: 1.45fr 1fr;
+  grid-template-columns: 748fr 516fr;
 }
 .offer form {
   padding-bottom: 32px;
 }
 .tools {
-  margin-left: -32px;
-  background:
-    linear-gradient(90deg, transparent 65%, #207821),
-    url('../../assets/tools.jpg') center/cover;
-  mask-image: linear-gradient(to bottom, transparent, #000 20%);
-  border-radius: 0 50% 0 0;
+  background: url('../../assets/tools.png') center center / cover no-repeat;
+  height: min(25vw, 360px);
+  align-self: end;
 }
 @media (max-width: 760px) {
   .hero {
@@ -54,13 +51,16 @@
     margin-bottom: 30px;
   }
   .offer {
-    display: block;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0;
   }
   .promo {
     padding: 24px 18px 0;
   }
   .tools {
-    display: none;
+    width: 100%;
+    height: 38vw;
   }
   .promo h2 {
     margin-bottom: 24px;

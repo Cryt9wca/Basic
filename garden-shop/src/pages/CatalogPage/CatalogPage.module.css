@@ -2,27 +2,28 @@
 .filters > * {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   font-weight: 600;
 }
 .filters {
   flex-wrap: wrap;
-  gap: 18px 36px;
-  margin: 36px 0;
+  gap: 18px 40px;
+  margin: 40px 0;
 }
 .filters input,
 .filters select {
-  padding: 9px 12px;
+  padding: 7px 16px;
+  height: 36px;
   font-size: 16px;
   background: white;
   font-weight: 500;
   border: 1px solid var(--line);
   border-radius: 6px;
-  width: 106px;
+  width: 112px;
 }
 .filters input[type='checkbox'] {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   accent-color: var(--green);
   cursor: pointer;
   margin: 0;

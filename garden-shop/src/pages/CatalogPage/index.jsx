@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { useSelector } from 'react-redux'
 import { useParams } from 'react-router-dom'
 import { price } from '../../api'
-import Breadcrumbs from '../../components/Breadcrumbs'
 import ProductCard from '../../components/ProductCard'
 import NotFoundPage from '../NotFoundPage'
 
@@ -34,10 +33,7 @@ export default function CatalogPage({ sale = false }) {
     setSort('default')
   }
   return (
-    <div className="container">
-      <Breadcrumbs
-        items={category ? [['Categories', '/categories'], [title]] : [[title]]}
-      />
+    <div className="container inner-page">
       <h1>{title}</h1>
       <div className={s.filters}>
         <div>
@@ -76,8 +72,8 @@ export default function CatalogPage({ sale = false }) {
           <select value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="default">by default</option>
             <option value="new">newest</option>
-            <option value="asc">price: low to high</option>
-            <option value="desc">price: high to low</option>
+            <option value="desc">price: high-low</option>
+            <option value="asc">price: low-high</option>
           </select>
         </label>
       </div>

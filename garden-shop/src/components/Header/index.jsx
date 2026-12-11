@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { useState, useEffect } from 'react'
 import logo from '../../assets/logo.svg'
+import bag from '../../assets/cart.svg'
 export default function Header() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
@@ -27,15 +28,7 @@ export default function Header() {
           to="/cart"
           aria-label={'Cart, ' + count + ' items'}
         >
-          <svg
-            viewBox="0 0 48 48"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-          >
-            <path d="M7 14h34l3 27q0 3-3 3H7q-3 0-3-3Z" />
-            <path d="M15 20v-9a9 9 0 0118 0v9" strokeLinecap="round" />
-          </svg>
+          <img src={bag} alt="" />
           {count > 0 && <span>{count}</span>}
         </Link>
         <button

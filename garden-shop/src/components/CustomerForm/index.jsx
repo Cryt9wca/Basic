@@ -2,7 +2,7 @@ import s from './CustomerForm.module.css'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { request } from '../../api'
-export default function CustomerForm({ order, onSuccess }) {
+export default function CustomerForm({ order, onSuccess, placed }) {
   const {
     register,
     handleSubmit,
@@ -66,14 +66,16 @@ export default function CustomerForm({ order, onSuccess }) {
         })}
       />
       {errors.email && <small>Enter a valid email address.</small>}
-      <button className="button" disabled={isSubmitting || sent}>
-        {isSubmitting
-          ? 'Sending...'
-          : sent
-            ? 'Request submitted'
-            : order
-              ? 'Order'
-              : 'Get a discount'}
+      <button className="button" disabled={isSubmitting || sent || placed}>
+        {placed
+          ? 'The Order is Placed'
+          : isSubmitting
+            ? 'Sending...'
+            : sent
+              ? 'Request submitted'
+              : order
+                ? 'Order'
+                : 'Get a discount'}
       </button>
       {failed && (
         <small role="alert">

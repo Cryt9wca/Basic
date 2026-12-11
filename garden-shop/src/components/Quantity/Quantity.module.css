@@ -2,6 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: clamp(138px, 14vw, 200px);
   border: 1px solid var(--line);
   border-radius: 6px;
   font-weight: 600;

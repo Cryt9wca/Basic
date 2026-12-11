@@ -1,8 +1,8 @@
 import s from './CartPage.module.css'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { price, money, server } from '../../api'
+import { price, server } from '../../api'
 import { completeOrder, removeItem, setQuantity } from '../../store/cart'
 import SectionTitle from '../../components/SectionTitle'
 import Quantity from '../../components/Quantity'
@@ -14,7 +14,8 @@ export default function CartPage() {
   const dispatch = useDispatch()
   const cart = useSelector((state) => state.cart)
   const products = useSelector((state) => state.catalog.products)
-  const rows = cart
+  const [submitted, setSubmitted] = useState(null)
+  const rows = (submitted ?? cart)
     .map((row) => ({ ...row, item: products.find((p) => p.id === row.id) }))
     .filter((row) => row.item)
   const count = rows.reduce((sum, row) => sum + row.quantity, 0)
@@ -24,6 +25,7 @@ export default function CartPage() {
       0,
     ) / 100
   function success() {
+    if (dialog.current) setSubmitted(cart)
     dispatch(completeOrder(cart))
     dialog.current?.showModal()
   }
@@ -76,19 +78,28 @@ export default function CartPage() {
               {count} {count === 1 ? 'item' : 'items'}
             </p>
             <div>
-              Total <strong>{money(total)}</strong>
+              Total <strong>{'$' + total.toFixed(2).replace('.', ',')}</strong>
             </div>
-            <CustomerForm order={{ items: cart, total }} onSuccess={success} />
+            <CustomerForm
+              placed={!!submitted}
+              order={{ items: cart, total }}
+              onSuccess={success}
+            />
           </aside>
         </div>
       )}
-      <dialog ref={dialog} className={s.dialog} aria-labelledby="success">
+      <dialog
+        onClose={() => setSubmitted(null)}
+        ref={dialog}
+        className={s.dialog}
+        aria-labelledby="success"
+      >
         <button aria-label="Close" onClick={() => dialog.current.close()}>
           ×
         </button>
         <h2 id="success">Congratulations!</h2>
-        <p>Your order has been successfully placed.</p>
-        <p>Our manager will contact you shortly.</p>
+        <p>Your order has been successfully placed on the website.</p>
+        <p>A manager will contact you shortly to confirm your order.</p>
       </dialog>
     </div>
   )

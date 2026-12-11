@@ -7,9 +7,14 @@
 }
 .list img {
   width: 100%;
-  height: clamp(220px, 24.3vw, 350px);
+  height: clamp(220px, 24.31vw, 350px);
   border-radius: 12px;
   margin-bottom: 16px;
+}
+@media (min-width: 1100px) {
+  .list a {
+    min-height: 418px;
+  }
 }
 .list a:hover {
   color: var(--green);

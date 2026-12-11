@@ -12,13 +12,12 @@
   gap: var(--gap);
 }
 .row {
-  height: clamp(94px, 8.9vw, 128px);
+  height: clamp(94px, 8.85vw, 127px);
 }
 .logo {
   width: clamp(54px, 5vw, 70px);
 }
-.row a:hover,
-.row a[aria-current] {
+.row a:hover {
   color: var(--green);
 }
 .cart {
@@ -28,8 +27,8 @@
 }
 .cart span {
   position: absolute;
-  top: 7px;
-  left: -4px;
+  top: 4px;
+  left: 0;
   background: var(--green);
   color: white;
   min-width: 26px;
@@ -41,6 +40,15 @@
 }
 .row button {
   display: none;
+}
+@media (min-width: 721px) {
+  .row nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding-top: 6px;
+  }
 }
 @media (max-width: 720px) {
   .row {
@@ -72,4 +80,9 @@
     height: 21px;
     font-size: 11px;
   }
+}
+
+.cart img {
+  width: 100%;
+  height: auto;
 }
