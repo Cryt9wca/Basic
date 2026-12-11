@@ -1,0 +1,9 @@
+.add {
+  width: 100%;
+  padding-inline: 6px;
+}
+.add:disabled {
+  background: white;
+  color: #282828;
+  box-shadow: inset 0 0 0 1px #282828;
+}

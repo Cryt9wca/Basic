@@ -1,0 +1,68 @@
+.hero {
+  background:
+    linear-gradient(90deg, rgba(8, 24, 7, 0.6), rgba(8, 25, 10, 0.12)),
+    url('../../assets/garden.jpg') center 53% / cover;
+  color: white;
+  padding: clamp(64px, 5.55vw, 80px) 0 clamp(100px, 14.6vw, 210px);
+}
+.hero h1 {
+  font-size: clamp(48px, 6.68vw, 96px);
+  margin-bottom: 40px;
+}
+.hero a {
+  padding-inline: 56px;
+}
+.sections {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: var(--space);
+  margin-top: var(--space);
+}
+.promo {
+  background: linear-gradient(220deg, #393, #075710);
+  color: white;
+  border-radius: 12px;
+  padding: 32px 32px 0;
+  overflow: hidden;
+}
+.promo h2 {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.offer {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1.45fr 1fr;
+}
+.offer form {
+  padding-bottom: 32px;
+}
+.tools {
+  margin-left: -32px;
+  background:
+    linear-gradient(90deg, transparent 65%, #207821),
+    url('../../assets/tools.jpg') center/cover;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%);
+  border-radius: 0 50% 0 0;
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 60px 0 84px;
+  }
+  .hero h1 {
+    font-size: clamp(31px, 8.35vw, 56px);
+    margin-bottom: 30px;
+  }
+  .offer {
+    display: block;
+  }
+  .promo {
+    padding: 24px 18px 0;
+  }
+  .tools {
+    display: none;
+  }
+  .promo h2 {
+    margin-bottom: 24px;
+  }
+}

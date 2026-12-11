@@ -1,0 +1,19 @@
+.page {
+  text-align: center;
+  padding-top: 50px;
+}
+.page div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  font-size: clamp(110px, 21vw, 240px);
+  font-weight: 700;
+}
+.page img {
+  width: 0.74em;
+}
+.page p {
+  margin: 18px auto 28px;
+  color: var(--gray);
+}

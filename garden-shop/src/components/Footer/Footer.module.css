@@ -1,0 +1,54 @@
+.footer {
+  margin-block: var(--space);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+  gap: var(--gap);
+  margin: var(--gap) 0;
+}
+.grid > div {
+  background: var(--light);
+  border-radius: 12px;
+  padding: var(--gap);
+  font-weight: 600;
+  font-size: clamp(24px, 2.8vw, 40px);
+  line-height: 1.1;
+}
+.grid p {
+  color: var(--gray);
+  font-weight: 500;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.grid a:hover {
+  color: var(--green);
+}
+.socials {
+  display: flex;
+  gap: 16px;
+}
+.socials a {
+  display: flex;
+}
+.socials svg {
+  width: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.footer iframe {
+  border: 0;
+  border-radius: 12px;
+  width: 100%;
+  height: clamp(260px, 25vw, 350px);
+}
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .grid p {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+}

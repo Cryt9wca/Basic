@@ -1,0 +1,43 @@
+.title {
+  display: flex;
+  align-items: center;
+  margin-bottom: clamp(22px, 3vw, 40px);
+  row-gap: 14px;
+}
+.title span {
+  flex: 1;
+  background: var(--line);
+  height: 1px;
+  margin-left: var(--gap);
+}
+.title a {
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--gray);
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+.title a:hover {
+  background: var(--light);
+}
+@media (max-width: 650px) {
+  .title {
+    flex-wrap: wrap;
+  }
+  .title a {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .title span {
+    margin-left: 8px;
+  }
+}
+@media (max-width: 390px) {
+  .title span {
+    display: none;
+  }
+  .title {
+    justify-content: space-between;
+  }
+}

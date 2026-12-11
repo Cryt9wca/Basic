@@ -1,0 +1,29 @@
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  flex-wrap: wrap;
+  font-size: inherit;
+  line-height: 1.1;
+}
+.price strong {
+  font-weight: 600;
+}
+.price del {
+  color: #888;
+  font-size: 0.58em;
+}
+.price span {
+  align-self: flex-start;
+  background: var(--green);
+  padding: 4px 8px;
+  color: white;
+  font-size: clamp(14px, 1.4vw, 20px);
+  border-radius: 6px;
+  font-weight: 600;
+}
+.corner {
+  position: absolute;
+  right: 5%;
+  top: 14px;
+}

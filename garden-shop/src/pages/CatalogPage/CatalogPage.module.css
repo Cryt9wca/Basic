@@ -1,0 +1,44 @@
+.filters,
+.filters > * {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+}
+.filters {
+  flex-wrap: wrap;
+  gap: 18px 36px;
+  margin: 36px 0;
+}
+.filters input,
+.filters select {
+  padding: 9px 12px;
+  font-size: 16px;
+  background: white;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: 106px;
+}
+.filters input[type='checkbox'] {
+  width: 30px;
+  height: 30px;
+  accent-color: var(--green);
+  cursor: pointer;
+  margin: 0;
+}
+.filters select {
+  width: 200px;
+}
+.reset {
+  text-decoration: underline;
+  color: var(--green);
+}
+@media (max-width: 480px) {
+  .filters {
+    margin: 24px 0;
+  }
+  .filters input {
+    width: 90px;
+  }
+}

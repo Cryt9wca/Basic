@@ -1,0 +1,40 @@
+.form {
+  display: grid;
+  gap: 16px;
+}
+.form input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+.form button {
+  margin-top: 16px;
+}
+.form small {
+  font-size: 15px;
+  color: #a21c12;
+}
+.sale input {
+  background: transparent;
+  color: white;
+  border-color: white;
+}
+.sale input::placeholder,
+.sale small {
+  color: white;
+}
+.sale button {
+  background: white;
+  color: #282828;
+}
+.sale button:hover {
+  background: #282828;
+  color: white;
+}
+.sale button:disabled {
+  background: var(--light);
+  color: var(--green);
+}
