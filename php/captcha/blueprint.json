@@ -1,0 +1,16 @@
+{
+  "landingPage": "/captcha.php",
+  "preferredVersions": {"php": "8.3", "wp": "latest"},
+  "steps": [
+    {
+      "step": "writeFile",
+      "path": "/wordpress/letters.png",
+      "data": {"resource": "url", "url": "https://raw.githubusercontent.com/Cryt9wca/Basic/main/php/captcha/letters.png"}
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/captcha.php",
+      "data": {"resource": "url", "url": "https://raw.githubusercontent.com/Cryt9wca/Basic/main/php/captcha/index.php"}
+    }
+  ]
+}
