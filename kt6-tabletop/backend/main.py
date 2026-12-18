@@ -66,7 +66,7 @@ def current_user(request: Request, credentials: Credentials) -> str:
         claims = jwt.decode(credentials.credentials, request.app.state.secret, algorithms=["HS256"],
                             options={"require": ["exp", "sub"]})
     except jwt.InvalidTokenError:
-        raise unauthorized("Сессия истекла или недействительна. Войдите снова.") from None
+        raise unauthorized("Сеанс завершён. Войдите снова.") from None
     if claims["sub"] != "demo":
         raise unauthorized("Пользователь не найден.")
     return claims["sub"]
@@ -79,7 +79,7 @@ User = Annotated[str, Depends(current_user)]
 def login(body: Login, request: Request) -> Session:
     password_matches = secrets.compare_digest(body.password.encode(), request.app.state.demo_password.encode())
     if body.username != "demo" or not password_matches:
-        raise unauthorized("Неверное имя пользователя или пароль.")
+        raise unauthorized("Неверный логин или пароль.")
     now = datetime.now(timezone.utc)
     token = jwt.encode({"sub": "demo", "iat": now, "exp": now + timedelta(hours=4)},
                        request.app.state.secret, algorithm="HS256")

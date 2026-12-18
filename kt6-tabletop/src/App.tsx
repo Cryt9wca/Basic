@@ -278,7 +278,7 @@ function Catalog() {
               <Gallery games={filtered} />
             ) : (
               <div className={s.feedback}>
-                <p>Игр по вашему запросу нет.</p>
+                <p>Подходящих игр нет.</p>
                 <button
                   className={s.secondary}
                   onClick={() => {
@@ -321,7 +321,7 @@ function Shelf() {
         <div className={s.feedback}>
           <Icon name="shelf" />
           <h2>Пока нет игр</h2>
-          <p>Откройте карточку игры и добавьте её на полку.</p>
+          <p>В карточке игры нажмите «Добавить на полку».</p>
           <Link className={s.primary} to="/">
             Перейти в каталог <Icon name="arrow" />
           </Link>
@@ -420,7 +420,7 @@ function Detail() {
               className={s.primary}
             >
               <Icon name="shelf" />
-              Войти и добавить на полку
+              Войти, чтобы добавить игру
             </Link>
           )}
         </div>
@@ -467,7 +467,6 @@ function Login() {
           <Icon name="shelf" />
         </span>
         <h1>Вход в Игротеку</h1>
-        <p>Войдите, чтобы сохранять игры на свою полку.</p>
         <form onSubmit={submit}>
           <label>
             Логин
@@ -495,7 +494,7 @@ function Login() {
           </button>
         </form>
         <aside>
-          <b>Демо-доступ по умолчанию</b>
+          <b>Данные для входа по умолчанию</b>
           <div>
             Логин <code>demo</code> · пароль <code>Tabletop2026</code>
           </div>
