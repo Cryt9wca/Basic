@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Свой ход | Каталог настольных игр</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <header>
+    <b class="brand"><span aria-hidden="true">⚄</span> Свой ход</b>
+    <button id="saved" aria-pressed="false">♡ Избранное (<span id="count">0</span>)</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Настольные <br><em>игры</em></h1>
+      </div>
+      <div class="dice" aria-hidden="true"><i>⚄</i><i>⚂</i></div>
+    </section>
+    <section aria-labelledby="catalog">
+      <h2 id="catalog">Каталог игр</h2>
+      <div class="filters">
+        <label>Название игры
+          <input id="search" type="search" placeholder="Например, Азул">
+        </label>
+        <label>Жанр
+          <select id="genre">
+            <option value="">Все жанры</option>
+            <option>Стратегия</option>
+            <option>Ассоциации</option>
+            <option>Абстрактная игра</option>
+          </select>
+        </label>
+      </div>
+      <p role="status" id="status"></p>
+      <div id="games">
+        <article data-genre="Стратегия">
+          <div class="cover castle" aria-hidden="true"><span>♜</span></div>
+          <div class="info">
+            <small>Стратегия · 2-5 игроков</small>
+            <h3>Каркассон</h3>
+            <p>Игроки по очереди выкладывают тайлы с дорогами, городами и монастырями. Например, за достроенную дорогу очки получает тот, у кого на ней больше фишек.</p>
+          </div>
+          <button type="button" class="heart" aria-label="В избранном: Каркассон" aria-pressed="false">♡</button>
+        </article>
+        <article data-genre="Ассоциации">
+          <div class="cover dream" aria-hidden="true"><span>☾</span></div>
+          <div class="info">
+            <small>Ассоциации · 3-8 игроков</small>
+            <h3>Диксит</h3>
+            <p>Рассказчик даёт подсказку к своей карте. Если карту угадают все или её никто не угадает, рассказчик не получит очков.</p>
+          </div>
+          <button type="button" class="heart" aria-label="В избранном: Диксит" aria-pressed="false">♡</button>
+        </article>
+        <article data-genre="Абстрактная игра">
+          <div class="cover tile" aria-hidden="true"><span>❖</span></div>
+          <div class="info">
+            <small>Абстрактная игра · 2-4 игрока</small>
+            <h3>Азул</h3>
+            <p>Игроки выбирают плитки одного цвета и выкладывают из них узор. Новая плитка приносит больше очков, если рядом с ней по горизонтали или вертикали уже есть другие плитки.</p>
+          </div>
+          <button type="button" class="heart" aria-label="В избранном: Азул" aria-pressed="false">♡</button>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>Свой ход · Настольные игры</footer>
+</body>
+</html>
